@@ -1,0 +1,36 @@
+{{!< default}}
+{{#contentFor "body_class"}} is-flash-news{{/contentFor}}
+
+{{#post}}
+<main class="gh-main gh-outer">
+    <div class="gh-flash-wrap gh-inner">
+        <article class="gh-flash-card">
+
+            <header class="gh-flash-header">
+                <span class="gh-flash-badge">{{t "Flash News"}}</span>
+                {{#if primary_tag}}
+                    <a class="gh-flash-tag" href="{{primary_tag.url}}">{{primary_tag.name}}</a>
+                {{/if}}
+                <time class="gh-flash-time" datetime="{{date format="YYYY-MM-DDTHH:mm:ssZ"}}">
+                    {{date format="YYYY-MM-DD HH:mm"}}
+                </time>
+            </header>
+
+            <h1 class="gh-flash-title">{{title}}</h1>
+
+            <section class="gh-flash-content">
+                {{content}}
+            </section>
+
+            <footer class="gh-flash-footer">
+                {{#if primary_tag}}
+                    <a class="gh-flash-more" href="{{primary_tag.url}}">{{t "More"}} {{primary_tag.name}} →</a>
+                {{else}}
+                    <a class="gh-flash-more" href="{{@site.url}}">{{t "Go to the front page →"}}</a>
+                {{/if}}
+            </footer>
+
+        </article>
+    </div>
+</main>
+{{/post}}

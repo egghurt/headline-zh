@@ -1,0 +1,46 @@
+{{!< default}}
+{{#contentFor "body_class"}} is-briefing{{/contentFor}}
+
+{{#post}}
+<main class="gh-main gh-outer">
+    <div class="gh-briefing-wrap gh-inner">
+
+        <header class="gh-briefing-masthead">
+            <div class="gh-briefing-brand">
+                <span class="gh-briefing-kicker">
+                    {{#if @custom.briefing_kicker}}
+                        {{@custom.briefing_kicker}}
+                    {{else if primary_tag}}
+                        {{primary_tag.name}}
+                    {{else}}
+                        {{@site.title}}
+                    {{/if}}
+                </span>
+                <h1 class="gh-briefing-title">{{title}}</h1>
+            </div>
+            <div class="gh-briefing-dateline">
+                <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="YYYY-MM-DD"}}</time>
+            </div>
+        </header>
+
+        {{#if custom_excerpt}}
+            <p class="gh-briefing-excerpt">{{custom_excerpt}}</p>
+        {{/if}}
+
+        <article class="gh-briefing-content gh-content">
+            {{content}}
+        </article>
+
+        <footer class="gh-briefing-footer">
+            {{#if primary_tag}}
+                <a class="gh-briefing-back" href="{{primary_tag.url}}">{{t "More"}} {{primary_tag.name}} →</a>
+            {{else}}
+                <a class="gh-briefing-back" href="{{@site.url}}">{{t "Go to the front page →"}}</a>
+            {{/if}}
+        </footer>
+
+        {{> "comments"}}
+
+    </div>
+</main>
+{{/post}}

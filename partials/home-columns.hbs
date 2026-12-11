@@ -1,0 +1,22 @@
+<section class="hn-columns-section">
+    <div class="hn-col-grid">
+        {{#foreach topics}}
+        <div class="hn-col">
+            <header class="hn-col-hd">
+                <h2 class="hn-col-title"><a href="{{url}}">{{name}}</a></h2>
+                <a class="hn-col-more" href="{{url}}">{{t "More"}} →</a>
+            </header>
+            {{#get "posts" filter="tag:{{slug}}" limit="4" order="published_at desc"}}
+                {{#foreach posts}}
+                <article class="hn-col-item">
+                    <a href="{{url}}">
+                        <h3 class="hn-col-item-title">{{title}}</h3>
+                        <time class="hn-col-item-date" datetime="{{date format="YYYY-MM-DD"}}">{{date format="M/D"}}</time>
+                    </a>
+                </article>
+                {{/foreach}}
+            {{/get}}
+        </div>
+        {{/foreach}}
+    </div>
+</section>

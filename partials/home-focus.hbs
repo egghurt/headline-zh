@@ -1,0 +1,36 @@
+<div class="hn-focus-layout">
+    {{#foreach items}}
+        {{#has index="0"}}
+        <article class="hn-focus-main">
+            <a href="{{url}}">
+                {{#if feature_image}}
+                <figure class="hn-focus-img">
+                    <img src="{{img_url feature_image size="l"}}" alt="{{title}}" loading="lazy" width="720" height="405">
+                </figure>
+                {{/if}}
+                <div class="hn-focus-body">
+                    {{#foreach tags limit="1"}}<span class="hn-focus-tag">{{name}}</span>{{/foreach}}
+                    <h3 class="hn-focus-title">{{title}}</h3>
+                    <p class="hn-focus-excerpt">{{excerpt words="35"}}</p>
+                    <time class="hn-focus-date" datetime="{{date format="YYYY-MM-DD"}}">{{date format="YYYY-MM-DD"}}</time>
+                </div>
+            </a>
+        </article>
+        {{else}}
+        <article class="hn-focus-side">
+            <a href="{{url}}">
+                {{#if feature_image}}
+                <figure class="hn-focus-side-img">
+                    <img src="{{img_url feature_image size="s"}}" alt="{{title}}" loading="lazy" width="160" height="90">
+                </figure>
+                {{/if}}
+                <div class="hn-focus-side-body">
+                    {{#foreach tags limit="1"}}<span class="hn-focus-tag">{{name}}</span>{{/foreach}}
+                    <h3 class="hn-focus-side-title">{{title}}</h3>
+                    <time class="hn-focus-date" datetime="{{date format="YYYY-MM-DD"}}">{{date format="M/D"}}</time>
+                </div>
+            </a>
+        </article>
+        {{/has}}
+    {{/foreach}}
+</div>

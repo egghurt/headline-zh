@@ -1,0 +1,126 @@
+{
+    "name": "headline-zh",
+    "description": "A Chinese-optimized Ghost news and media theme based on Headline, featuring a flash news timeline and daily briefing post template.",
+    "version": "1.0.0",
+    "private": false,
+    "engines": {
+        "ghost": ">=5.0.0"
+    },
+    "license": "MIT",
+    "author": {
+        "name": "Headline-ZH Contributors",
+        "email": "opensource@example.com"
+    },
+    "keywords": [
+        "ghost",
+        "theme",
+        "ghost-theme",
+        "news",
+        "magazine",
+        "chinese",
+        "headline"
+    ],
+    "config": {
+        "posts_per_page": 7,
+        "image_sizes": {
+            "xs": {
+                "width": 150
+            },
+            "s": {
+                "width": 300
+            },
+            "m": {
+                "width": 720
+            },
+            "l": {
+                "width": 960
+            },
+            "xl": {
+                "width": 1200
+            },
+            "xxl": {
+                "width": 2000
+            }
+        },
+        "card_assets": true,
+        "custom": {
+            "navigation_layout": {
+                "type": "select",
+                "options": ["Logo on the left", "Logo in the middle", "Stacked"],
+                "default": "Stacked"
+            },
+            "header_style": {
+                "type": "select",
+                "options": ["Light", "Accent color", "Dark"],
+                "default": "Light"
+            },
+            "title_font": {
+                "type": "select",
+                "options": ["Modern sans-serif", "Elegant serif"],
+                "default": "Modern sans-serif"
+            },
+            "body_font": {
+                "type": "select",
+                "options": ["Modern sans-serif", "Elegant serif"],
+                "default": "Elegant serif"
+            },
+            "white_publication_logo_for_transparent_header": {
+                "type": "image"
+            },
+            "footer_text": {
+                "type": "text"
+            },
+            "show_flash_timeline": {
+                "type": "boolean",
+                "default": true,
+                "group": "homepage",
+                "description": "Show the flash news timeline strip on the homepage"
+            },
+            "flash_tag_slug": {
+                "type": "text",
+                "default": "flash",
+                "group": "homepage",
+                "description": "Tag slug used for the homepage flash news timeline"
+            },
+            "subscribe_heading": {
+                "type": "text",
+                "group": "homepage",
+                "description": "Custom heading for the footer subscribe banner (optional)"
+            },
+            "subscribe_description": {
+                "type": "text",
+                "group": "homepage",
+                "description": "Custom description for the footer subscribe banner (optional)"
+            },
+            "briefing_kicker": {
+                "type": "text",
+                "group": "post",
+                "description": "Masthead kicker label for the Briefing template (defaults to tag or site title)"
+            }
+        }
+    },
+    "scripts": {
+        "dev": "gulp",
+        "build": "gulp build",
+        "test": "gscan .",
+        "zip": "gulp zip"
+    },
+    "devDependencies": {
+        "@tryghost/shared-theme-assets": "2.5.2",
+        "@tryghost/theme-translations": "^0.0.9",
+        "autoprefixer": "10.4.27",
+        "beeper": "2.1.0",
+        "cssnano": "7.1.3",
+        "gscan": "5.4.0",
+        "gulp": "5.0.1",
+        "gulp-concat": "2.6.1",
+        "gulp-livereload": "4.0.2",
+        "gulp-postcss": "10.0.0",
+        "gulp-uglify": "3.0.2",
+        "gulp-zip": "5.1.0",
+        "ordered-read-streams": "2.0.0",
+        "postcss": "8.5.8",
+        "postcss-easy-import": "4.0.0",
+        "pump": "3.0.4"
+    }
+}
